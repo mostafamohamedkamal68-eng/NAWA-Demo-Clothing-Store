@@ -1,0 +1,17 @@
+export const productCategories = [
+  "T-shirts",
+  "Graphic Tees",
+  "Shirts",
+  "Jeans",
+  "Shoes",
+  "Knitwear",
+  "Outerwear",
+  "Accessories",
+  "Dresses",
+  "Skirts",
+  "Blazers",
+  "Activewear",
+  "Loungewear",
+  "Jumpsuits",
+  "Coats",
+];

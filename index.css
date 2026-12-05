@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@layer components {
+  .nawa-product-card__visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+
+  .nawa-product-card__visual > .nawa-product-card__image-link {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .nawa-product-card__visual img.nawa-product-card__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+/* Keep the landing hero content inside its column and centered vertically. */
+.hero__copy {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 82px 0 45px clamp(32px, 9vw, 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.hero__proof {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 62px;
+}
+
+.hero__proof i {
+  flex: 0 0 30px;
+  height: 1px;
+  background: #688071;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero__copy {
+    min-height: 435px;
+    padding: 60px 8vw 35px;
+  }
+
+  .hero__proof {
+    margin-top: 42px;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero__copy {
+    min-height: 405px;
+    padding: 55px 7vw 32px;
+  }
+
+  .hero__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
