@@ -1,61 +1,85 @@
-# NAWA — متجر للقطع اليومية
+NAWA Demo Clothing Store
 
-متجر أزياء يتيح تصفح القطع والبحث والتصفية، وحفظ المفضلة واختيار المقاس واللون وإدارة السلة والحجوزات. يحتوي كذلك على مساحة إدارة تجريبية لإضافة المنتجات وتعديلها وحذفها.
+ Project overview :
+This is a demo clothing store built with React and TypeScript Visitors can browse clothes and search the catalog They can filter by category and save favorites They can add items to the cart and create demo reservations.
 
-## التقنيات
+ How the app starts :
+1. index.html provides the place where the app appears and shows a loading message before React starts.
+2. main.tsx starts React and sets up Tailwind styles and React Query.
+3. App.tsx sets up browser navigation.
+4. Routes.tsx decides which page appears for each address.
 
-- React وTypeScript وVite وReact Router.
-- Zustand لحالة المتجر وحفظ جزء منها في `localStorage`.
-- TanStack Query لقراءة المنتجات وإدارة عمليات الإضافة والتعديل والحذف.
-- Tailwind CSS v4 هو التنسيق الأساسي. `src/index.css` يحمل Tailwind ويحتوي على قواعد صغيرة لتوحيد أبعاد صور المنتجات.
+Double click start-nawa.bat to install the required packages if needed and start the app You can also run npm install and then npm run dev from the React-5 folder.
 
-## التشغيل والفحص
+ Pages and navigation :
+/shows the homepage and new clothing pieces.
 
-```bash
-npm install
-npm run dev
-```
+/shop shows the full product collection.
 
-```bash
-npm run typecheck
-npm run build
-```
+/favorites shows saved products.
 
-## المسارات
+/admin/products lets the visitor manage products.
 
-| المسار | الاستخدام |
-| --- | --- |
-| `/` | الواجهة الرئيسية والقطع الجديدة |
-| `/shop` | كل المنتجات |
-| `/favorites` | المنتجات المحفوظة |
-| `/admin/products` | إدارة المنتجات |
-| `/products/:id` | تفاصيل المنتج واختيار خياراته |
-| `/cart` | السلة وإتمام طلب تجريبي |
-| `/reservations` | قائمة الحجوزات |
-| `/home` | يعيد التوجيه إلى `/` |
+/products/:id shows product details and lets the visitor choose options.
 
-المسارات معرفة في `src/components/Router/Routes.tsx`، ويغلف `StoreLayout` صفحات المتجر المشتركة.
+/cart shows the cart and demo checkout.
 
-## الاستعلامات والبيانات
+/reservations shows saved reservations.
 
-يستخدم الخطاف `src/components/Api/useProducts.ts` المفتاح `['products']` ودالة `shopApi.getProducts`. `shopApi.ts` يقرأ ويغيّر بيانات Zustand؛ لذلك فهو محول محلي وليس اتصالًا بخادم HTTP. لا توجد استجابة API خارجية في هذا المشروع.
+/home redirects to the homepage.
 
-تستخدم الإضافة والتعديل والحذف `useMutation`. عند نجاح كل عملية، يبطل الخطاف استعلام المنتجات حتى تُقرأ أحدث قائمة من Zustand. مدة صلاحية الكاش خمس دقائق، والمحاولات المعادة محدودة. أزيلت `initialData` من الاستعلام حتى تظهر حالة التحميل عند فتح التطبيق قبل إحضار البيانات من المحول.
+ Parts of the store :
+Storefront.tsx contains the homepage hero and categories and new arrivals and store story.
 
-يحفظ Zustand المنتجات والمفضلة والسلة والحجوزات والطلبات. يحتوي المخزن على رقم إصدار ودالة `migrate` لمعالجة البيانات المحفوظة من إصدارات سابقة ودمج المنتجات المعدلة أو المضافة.
+ProductsApi.tsx displays product cards and supports search and category filters and favorites.
 
-## التحميل والتنسيق
+ProductDetailsPage.tsx displays product details and lets the visitor choose size and color and quantity.
 
-يبدأ `index.html` برسالة `Loading...` قبل تشغيل React، ثم تعرض صفحة المنتجات رسالة تحميل مرتبطة بـReact Query. الأنماط الأساسية موجودة في `src/tailwindStyles.ts`، بينما `src/index.css` يحمل Tailwind ويثبت أبعاد صور كروت المنتجات بنسبة موحدة.
+ProductForm.tsx is used to add and edit products.
 
-## تحديات التنفيذ والحلول
+DeleteApi.tsx deletes a product from the catalog.
 
-1. **فصل بيانات المنتج عن الشاشة:** وضعت القراءة وعمليات التغيير في خطافات React Query وطبقة `shopApi` بدل توزيعها على مكونات العرض.
-2. **تزامن الكاش مع Zustand:** تُبطل الاستعلامات بعد نجاح mutations، فتُعاد قراءة الحالة المحلية بعد كل تغيير.
-3. **الإبقاء على بيانات المستخدم بعد ترقية المخزن:** تعالج دالة `migrate` الإصدارات السابقة وتحافظ على المنتجات المخصصة والبيانات المحفوظة.
-4. **إظهار التحميل عند بدء القراءة:** أزيلت البيانات الابتدائية من `useQuery`، وأضيفت رسالة تحميل في الصفحة مع رسالة بدء داخل HTML.
-5. **التحويل إلى Tailwind وTypeScript:** أزيلت قواعد CSS المخصصة من `src` ونُقلت إلى كلاسات Tailwind، وحُولت ملفات التطبيق إلى `.tsx` و`.ts`. يعرّف `src/types.ts` أشكال المنتجات والسلة والحجوزات والطلبات. أمر البناء يفحص الأنواع قبل بناء Vite.
+CartPage.tsx lets visitors change quantities and remove items and place a demo order.
 
-## حدود المشروع
+ReservationsPage.tsx displays reservations and lets visitors cancel them.
 
-المنتجات والعمليات محفوظة محليًا في المتصفح ولا تصل إلى خادم. الدفع تجريبي فقط، ولا تُحصّل أي أموال. عند ربط خدمة حقيقية، يمكن استبدال توابع `shopApi.ts` دون تغيير تصميم صفحات المتجر.
+ Data and features :
+useState stores temporary information such as selected categories and form values and product image status.
+
+Zustand : shares products and cart items and favorites and reservations and orders across the app.
+
+Routes : decide which page appears for each address.
+
+useQuery : reads the product list from the local store and tracks loading and error states It caches results for five minutes.
+
+useMutation : adds and edits and deletes products It refreshes the product query after each change.
+
+useMemo : prepares category filters and the visible product list.
+
+useEffect : is not currently used in the React app.
+
+localstorage : saves products and cart items and favorites and reservations and orders after the page is refreshed.
+
+ Products and APIs :
+The starting product catalog is stored in `src/data/products.ts`.
+
+The shopApi.ts file reads and changes products through Zustand. It does not connect to a remote API server.
+
+The project does not use an external database or a real product service.
+
+Cart and reservations :
+Visitors can add products to the cart and choose size and color and quantity.
+
+The cart calculates the total and can save a demo order.
+
+Reservations are saved in the browser and can be canceled later.
+
+These features do not reserve real stock or process real payments.
+
+ Design and project limits :
+The design uses Tailwind CSS. src/index.css loads Tailwind and keeps product images at a consistent size.
+
+Product and order data stays in the browser The store is a demo and does not send orders to a real shop.
+The design uses Tailwind CSS. `src/index.css` loads Tailwind and keeps product images at a consistent size.
+
+Product and order data stays in the browser. The store is a demo and does not send orders to a real shop.
